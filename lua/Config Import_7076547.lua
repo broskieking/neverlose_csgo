@@ -339,7 +339,11 @@ do
 		for T, U in pairs(n) do
 			local V = F[T]
 			if V then
-				V:import(U)
+				-- Isolate each tab: a foreign/older config whose schema differs for
+				-- one tab must not abort importing the remaining tabs.
+				pcall(function()
+					V:import(U)
+				end)
 			end
 		end
 	end)
@@ -372,7 +376,9 @@ do
 		for _, idx in ipairs(L.elements.tabs.tab_list:get()) do
 			local name = G[idx]
 			if name and F[name] and n[name] ~= nil then
-				F[name]:import(n[name])
+				pcall(function()
+					F[name]:import(n[name])
+				end)
 			end
 		end
 	end)
