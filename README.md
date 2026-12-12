@@ -8,10 +8,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Neverlose%20CSGO-0a84ff?style=flat&logoWidth=16&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd%2BUAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJlSURBVEhLvZZPaBNBGMWfWhRREqkFaVOtyUFBLSn2EJU0abYn61mJBz0oiAfRSu2lFsUmUMW7hzYiCiIaD7GVGMGqd%2F%2BBeNAqhmotYk6KoFLlyTfZXdppSlyc9MELnc03%2B5ud%2FdJ5QGXVAfABqAew1qNljsyVe1RVE4AhAM8ATAL4DOCLR8scmfsUwHkAzTrEUQTAewA07KJ97zmSVcgXerEpy4PI7rm6UKHItOVVKS2z91svMG3pC9VI0lHykvUC0xaGsFQbS2fpBaYtDGGp3460s15g2sIQ1gLAjWGGD59msvccI5Ed5Wv%2BdWzZ18NkX4rxWAexppGh5EnuPzXIaDSqA3RXAYZ38%2FLET4pKpRI3BJoIX4BHC0V17UHhHlEfZM%2F4BzXO5XI6QHcVYFs3hyd%2BqZuJrmRGiNWNPFKYVOP82KgCHn%2F0SY2z2awO0F0FGO7m8JvyE%2F5WHzPctfcQD%2BZe28A7ZeDDKfPAsWnyD8nHL9%2FxmL2lNQX25V7w6tsf6u%2FC1ExF4G2TwP6zg1w%2FcItf1agsHXj9pgNcqoP%2BEdi2hyN206TODBANm9n%2F5NssoDRNyG2aV8Vppq6NcuhGnhcvZRgKBj0Ct1jM2MB0Oq2urTyQ5vPvZeD9%2FF3C18wT4x%2FdRcyWZVkegXUruKl9J7ssi0FntctXsaW9g12JBFtbtxFYwsDW7Ux0djIWiynH43Flv9%2FvEWjeLnDR%2F3kv%2BvEkh6IcjnqBacsh7yY5Of71AtOWGONKAk4tEptjCWjz4qJEuVokN3mQeTHRkaxCwqvs9%2F8GYekLeVVz4uFCkiRXk6j%2FFw5Idngt%2BxwLAAAAAElFTkSuQmCC)](https://neverlose.cc)
 [![Language](https://img.shields.io/badge/Language-Lua%20%28LuaJIT%202.1%29-7c3aed?style=flat&logo=lua&logoColor=white)](https://docs-csgo.neverlose.cc)
 [![Docs](https://img.shields.io/badge/API%20Docs-docs--csgo.neverlose.cc-16a34a?style=flat)](https://docs-csgo.neverlose.cc)<br/>
-![Scripts (GitHub)](https://img.shields.io/github/directory-file-count/rifk7s/neverlose_csgo/lua?type=file&label=Scripts%20%28Primary%20%2F%20GitHub%29&color=181717&style=flat&logo=github)
-![Nade Packs (GitHub)](https://img.shields.io/github/directory-file-count/rifk7s/neverlose_csgo/nade_helper_locations?type=file&label=Nade%20Packs%20%28Primary%20%2F%20GitHub%29&color=181717&style=flat&logo=github)<br/>
-![Scripts (GitLab)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitlab.com%2Fapi%2Fv4%2Fprojects%2Frifk7s%252Fneverlose_csgo%2Frepository%2Ftree%3Fpath%3Dlua%26per_page%3D100&query=$.length&label=Scripts%20%28Mirror%20%2F%20GitLab%29&color=fc6d26&style=flat&logo=gitlab)
-![Nade Packs (GitLab)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitlab.com%2Fapi%2Fv4%2Fprojects%2Frifk7s%252Fneverlose_csgo%2Frepository%2Ftree%3Fpath%3Dnade_helper_locations%26per_page%3D100&query=$.length&label=Nade%20Packs%20%28Mirror%20%2F%20GitLab%29&color=fc6d26&style=flat&logo=gitlab)
+![Scripts](https://img.shields.io/github/directory-file-count/broskieking/neverlose_csgo/lua?type=file&label=Scripts&color=181717&style=flat&logo=github)
+![Nade Packs](https://img.shields.io/github/directory-file-count/broskieking/neverlose_csgo/nade_helper_locations?type=file&label=Nade%20Packs&color=181717&style=flat&logo=github)
 
 <br/>
 
@@ -20,7 +18,7 @@ A personal collection of Lua scripts, presets, and grenade location packs for **
 </div>
 
 > [!NOTE]
-> **[GitHub](https://github.com/rifk7s/neverlose_csgo)** is the primary repository. I mirrored all work to **[GitLab](https://gitlab.com/rifk7s/neverlose_csgo)** as a backup just in case I got banned again. It was used as the primary working repo during the August 2026 suspension and manually synced back afterward.
+> This is a personal fork of **[rifk7s/neverlose_csgo](https://github.com/rifk7s/neverlose_csgo)** (also mirrored by the original author on [GitLab](https://gitlab.com/rifk7s/neverlose_csgo)). All scripts and work belong to their respective original authors, credited throughout this README.
 
 ---
 
