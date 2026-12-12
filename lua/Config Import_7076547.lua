@@ -149,15 +149,29 @@ do
 		w(c.MASTER_PATH)
 	end
 end
-local F = {
-	["Ragebot"] = ui.find("Aimbot", "Ragebot"),
-	["Anti Aim"] = ui.find("Aimbot", "Anti Aim"),
-	["Legitbot"] = ui.find("Aimbot", "Legitbot"),
-	["Players"] = ui.find("Visuals", "Players"),
-	["World"] = ui.find("Visuals", "World"),
-	["Inventory"] = ui.find("Visuals", "Inventory"),
-	["Main"] = ui.find("Miscellaneous", "Main"),
-}
+-- Build-dependent: these are the native Neverlose menu groups. If the cheat
+-- renames/moves one in a future update, ui.find returns nil; we skip that tab
+-- (with a console warning) instead of crashing export/import for every tab.
+local F = {}
+do
+	local paths = {
+		["Ragebot"] = { "Aimbot", "Ragebot" },
+		["Anti Aim"] = { "Aimbot", "Anti Aim" },
+		["Legitbot"] = { "Aimbot", "Legitbot" },
+		["Players"] = { "Visuals", "Players" },
+		["World"] = { "Visuals", "World" },
+		["Inventory"] = { "Visuals", "Inventory" },
+		["Main"] = { "Miscellaneous", "Main" },
+	}
+	for name, p in pairs(paths) do
+		local ok, grp = pcall(ui.find, p[1], p[2])
+		if ok and grp then
+			F[name] = grp
+		else
+			print(string.format("[Config Import] menu group not found: %s > %s (tab '%s' disabled)", p[1], p[2], name))
+		end
+	end
+end
 local G = { "Ragebot", "Anti Aim", "Legitbot", "Players", "World", "Inventory", "Main" }
 local H = {}
 do
@@ -183,6 +197,33 @@ do
 		return H.merge(I:sub(1, 1):upper(), I:sub(2))
 	end
 end
+-- Minimal class/struct helper. Required locally: Neverlose does not provide
+-- `new_class` as a global, so without this the script fails to load.
+local new_class = function()
+	local mt, mt_data, this_mt = {}, {}
+	mt.__metatable = false
+	mt_data.struct = function(self, name)
+		assert(type(name) == "string", "invalid class name")
+		assert(rawget(self, name) == nil, "cannot overwrite subclass")
+		return function(data)
+			assert(type(data) == "table", "invalid class data")
+			rawset(
+				self,
+				name,
+				setmetatable(data, {
+					__metatable = false,
+					__index = function(_, key)
+						return rawget(mt, key) or rawget(this_mt, key)
+					end,
+				})
+			)
+			return this_mt
+		end
+	end
+	this_mt = setmetatable(mt_data, mt)
+	return this_mt
+end
+
 local L = new_class()
 	:struct("groups")({
 	main = (function()
@@ -277,48 +318,74 @@ do
 		L.elements.config.name:set(R:list()[R:get()] or "")
 	end)
 	L.elements.config.actions.load:set_callback(function()
-		local S
-		if L.elements.config.name:get() ~= "" then
-			S = c.read(string.format("%s\\%s", c.MASTER_PATH, H.sanitize(L.elements.config.name:get())))
+		local name = H.sanitize(L.elements.config.name:get())
+		if name == "" then
+			return
 		end
-		local n = json.parse(a.decode(S))
+		local path = string.format("%s\\%s", c.MASTER_PATH, name)
+		if not c.exists(path) then
+			return
+		end
+		local ok, S = pcall(c.read, path)
+		if not ok or not S then
+			return
+		end
+		local parsed, n = pcall(function()
+			return json.parse(a.decode(S))
+		end)
+		if not parsed or type(n) ~= "table" then
+			return
+		end
 		for T, U in pairs(n) do
 			local V = F[T]
-			V:import(U)
+			if V then
+				V:import(U)
+			end
 		end
 	end)
 	L.elements.config.actions.save:set_callback(function()
+		local name = H.sanitize(L.elements.config.name:get())
+		if name == "" then
+			return
+		end
 		local n = {}
-		for W, U in pairs(G) do
-			n[U] = F[U]:export()
+		for _, U in ipairs(G) do
+			if F[U] then
+				n[U] = F[U]:export()
+			end
 		end
-		if L.elements.config.name:get() ~= "" then
-			c.write(
-				string.format("%s\\%s", c.MASTER_PATH, H.sanitize(L.elements.config.name:get())),
-				a.encode(json.stringify(n))
-			)
-		end
+		c.write(string.format("%s\\%s", c.MASTER_PATH, name), a.encode(json.stringify(n)))
 	end)
 	L.elements.tabs.actions.import:set_callback(function()
-		local S
-		if L.elements.config.name:get() ~= "" then
-			S = b.get()
+		local S = b.get()
+		if not S or S == "" then
+			return
 		end
-		local n = json.parse(a.decode(S))
-		for T, U in pairs(n) do
-			local X = F[T]
-			for J = 1, #G do
-				if G[L.elements.tabs.tab_list:get()[J]] == T then
-					X:import(U)
-				end
+		local parsed, n = pcall(function()
+			return json.parse(a.decode(S))
+		end)
+		if not parsed or type(n) ~= "table" then
+			return
+		end
+		-- tab_list:get() returns the selected option *indices*; map each back to
+		-- its tab name via G, then import only the tabs present in the clipboard.
+		for _, idx in ipairs(L.elements.tabs.tab_list:get()) do
+			local name = G[idx]
+			if name and F[name] and n[name] ~= nil then
+				F[name]:import(n[name])
 			end
 		end
 	end)
 	L.elements.tabs.actions.export:set_callback(function()
 		local n = {}
-		for J = 1, #G do
-			local Y = G[L.elements.tabs.tab_list:get()[J]]
-			n[Y] = F[Y]:export()
+		-- tab_list:get() returns the selected option *indices*; map each to its
+		-- tab name via G. Iterating 1..#G would read past the selection and index
+		-- G with nil, throwing "table index is nil" whenever < 7 tabs are ticked.
+		for _, idx in ipairs(L.elements.tabs.tab_list:get()) do
+			local name = G[idx]
+			if name and F[name] then
+				n[name] = F[name]:export()
+			end
 		end
 		b.set(a.encode(json.stringify(n)))
 	end)
